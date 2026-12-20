@@ -30,5 +30,9 @@ class TicketMessage(Base):
     ticket: Mapped["Ticket"] = relationship(back_populates="messages")
     sender: Mapped["User"] = relationship(back_populates="messages")
 
+    @property
+    def sender_name(self) -> str:
+        return self.sender.full_name
+
     def __repr__(self) -> str:
         return f"<TicketMessage id={self.id} ticket_id={self.ticket_id}>"
