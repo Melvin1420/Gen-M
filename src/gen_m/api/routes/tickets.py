@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import or_, select
+from sqlalchemy.orm import joinedload
 
 from gen_m.api.dependencies import ActiveUser, DatabaseSession
 from gen_m.models.department import Department
@@ -21,10 +22,11 @@ from gen_m.schemas.ticket import (
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 
 STAFF_ROLES = (UserRole.IT_AGENT, UserRole.MANAGER, UserRole.ADMIN)
+TICKET_LOAD_OPTIONS = (joinedload(Ticket.requester), joinedload(Ticket.assigned_agent))
 
 
 def _get_ticket_or_404(db: DatabaseSession, ticket_id: int) -> Ticket:
-    ticket = db.get(Ticket, ticket_id)
+    ticket = db.get(Ticket, ticket_id, options=TICKET_LOAD_OPTIONS)
     if ticket is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
     return ticket
@@ -64,7 +66,7 @@ def create_ticket(payload: TicketCreate, db: DatabaseSession, current_user: Acti
 
 @router.get("", response_model=list[TicketRead])
 def list_tickets(db: DatabaseSession, current_user: ActiveUser) -> list[Ticket]:
-    stmt = select(Ticket)
+    stmt = select(Ticket).options(*TICKET_LOAD_OPTIONS)
 
     if current_user.role == UserRole.ADMIN:
         pass
@@ -154,6 +156,7 @@ def list_messages(
 
     stmt = (
         select(TicketMessage)
+        .options(joinedload(TicketMessage.sender))
         .where(TicketMessage.ticket_id == ticket_id)
         .order_by(TicketMessage.created_at)
     )

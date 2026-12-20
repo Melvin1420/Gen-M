@@ -37,7 +37,9 @@ class TicketRead(BaseModel):
     status: TicketStatus
     priority: TicketPriority
     requester_id: int
+    requester_name: str
     assigned_agent_id: int | None
+    assigned_agent_name: str | None
     department_id: int
     asset_id: int | None
     created_at: datetime
@@ -55,5 +57,6 @@ class TicketMessageRead(BaseModel):
     id: int
     ticket_id: int
     sender_id: int
+    sender_name: str
     message: str
     created_at: datetime

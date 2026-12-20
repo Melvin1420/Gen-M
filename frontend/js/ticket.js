@@ -50,24 +50,25 @@
     return isStaff() || (ticket.requester_id === currentUser.id && ticket.status === "open");
   }
 
-  function userLabel(id) {
+  function userLabel(id, name) {
     if (id === null || id === undefined) {
       return "Unassigned";
     }
-    return id === currentUser.id ? "You" : `User #${id}`;
+    return id === currentUser.id ? "You" : name || `User #${id}`;
   }
 
-  function senderLabel(id) {
-    if (id === currentUser.id) {
+  function senderLabel(message) {
+    if (message.sender_id === currentUser.id) {
       return "You";
     }
-    if (id === ticket.requester_id) {
-      return "Requester";
+    const name = message.sender_name || `User #${message.sender_id}`;
+    if (message.sender_id === ticket.requester_id) {
+      return `${name} (requester)`;
     }
-    if (id === ticket.assigned_agent_id) {
-      return "Agent";
+    if (message.sender_id === ticket.assigned_agent_id) {
+      return `${name} (agent)`;
     }
-    return `User #${id}`;
+    return name;
   }
 
   function showLoadError(message) {
@@ -111,8 +112,8 @@
     els.meta.replaceChildren();
     addMeta("Category", ticket.category);
     addMeta("Department", departmentName || `Department #${ticket.department_id}`);
-    addMeta("Requester", userLabel(ticket.requester_id));
-    addMeta("Assigned to", userLabel(ticket.assigned_agent_id));
+    addMeta("Requester", userLabel(ticket.requester_id, ticket.requester_name));
+    addMeta("Assigned to", userLabel(ticket.assigned_agent_id, ticket.assigned_agent_name));
     addMeta("Created", formatDateTime(ticket.created_at));
     addMeta("Last updated", formatDateTime(ticket.updated_at));
     if (ticket.resolved_at) {
@@ -130,7 +131,7 @@
     els.editStatus.value = ticket.status;
     els.editPriority.value = ticket.priority;
 
-    els.assigneeText.textContent = `Assigned to: ${userLabel(ticket.assigned_agent_id)}`;
+    els.assigneeText.textContent = `Assigned to: ${userLabel(ticket.assigned_agent_id, ticket.assigned_agent_name)}`;
     els.assignBtn.hidden = !ASSIGN_ROLES.includes(currentUser.role);
     els.assignBtn.textContent =
       ticket.assigned_agent_id === currentUser.id ? "Unassign" : "Assign to me";
@@ -146,7 +147,7 @@
 
       const meta = document.createElement("div");
       meta.className = "message-meta";
-      meta.textContent = `${senderLabel(message.sender_id)} \u00b7 ${formatDateTime(message.created_at)}`;
+      meta.textContent = `${senderLabel(message)} \u00b7 ${formatDateTime(message.created_at)}`;
 
       const body = document.createElement("div");
       body.className = "message-body";

@@ -73,5 +73,13 @@ class Ticket(Base):
         back_populates="ticket", cascade="all, delete-orphan", order_by="TicketMessage.created_at"
     )
 
+    @property
+    def requester_name(self) -> str:
+        return self.requester.full_name
+
+    @property
+    def assigned_agent_name(self) -> str | None:
+        return self.assigned_agent.full_name if self.assigned_agent else None
+
     def __repr__(self) -> str:
         return f"<Ticket id={self.id} status={self.status.value} priority={self.priority.value}>"
