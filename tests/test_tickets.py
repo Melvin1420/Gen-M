@@ -147,3 +147,81 @@ def test_ticket_message_thread(client, make_user, department):
     messages = list_msgs.json()
     assert len(messages) == 1
     assert messages[0]["message"] == "Any update?"
+
+
+def _create_ticket(client, headers, department_id):
+    response = client.post(
+        "/api/v1/tickets",
+        headers=headers,
+        json={
+            "title": "Name check",
+            "description": "desc",
+            "category": "hardware",
+            "department_id": department_id,
+        },
+    )
+    assert response.status_code == 201
+    return response.json()
+
+
+def test_ticket_includes_requester_name(client, make_user, department):
+    user, password = make_user("employee6@example.com")
+    headers = auth_headers(client, user.email, password)
+
+    created = _create_ticket(client, headers, department.id)
+    assert created["requester_name"] == "employee6"
+    assert created["assigned_agent_name"] is None
+
+    detail = client.get(f"/api/v1/tickets/{created['id']}", headers=headers).json()
+    assert detail["requester_name"] == "employee6"
+    assert detail["assigned_agent_name"] is None
+
+    listed = client.get("/api/v1/tickets", headers=headers).json()
+    assert listed[0]["requester_name"] == "employee6"
+
+
+def test_assigned_agent_name_after_assignment(client, make_user, department):
+    employee, employee_pw = make_user("employee7@example.com", department_id=department.id)
+    agent, agent_pw = make_user(
+        "agent2@example.com", role=UserRole.IT_AGENT, department_id=department.id
+    )
+    employee_headers = auth_headers(client, employee.email, employee_pw)
+    agent_headers = auth_headers(client, agent.email, agent_pw)
+
+    created = _create_ticket(client, employee_headers, department.id)
+
+    patched = client.patch(
+        f"/api/v1/tickets/{created['id']}",
+        headers=agent_headers,
+        json={"assigned_agent_id": agent.id},
+    )
+    assert patched.status_code == 200
+    assert patched.json()["assigned_agent_name"] == "agent2"
+    assert patched.json()["requester_name"] == "employee7"
+
+    listed = client.get("/api/v1/tickets", headers=employee_headers).json()
+    assert listed[0]["assigned_agent_name"] == "agent2"
+
+
+def test_message_includes_sender_name(client, make_user, department):
+    employee, employee_pw = make_user("employee8@example.com", department_id=department.id)
+    agent, agent_pw = make_user(
+        "agent3@example.com", role=UserRole.IT_AGENT, department_id=department.id
+    )
+    employee_headers = auth_headers(client, employee.email, employee_pw)
+    agent_headers = auth_headers(client, agent.email, agent_pw)
+
+    created = _create_ticket(client, employee_headers, department.id)
+    url = f"/api/v1/tickets/{created['id']}/messages"
+
+    first = client.post(url, headers=employee_headers, json={"message": "Help please"})
+    assert first.status_code == 201
+    assert first.json()["sender_name"] == "employee8"
+
+    second = client.post(url, headers=agent_headers, json={"message": "On it"})
+    assert second.status_code == 201
+    assert second.json()["sender_name"] == "agent3"
+
+    listed = client.get(url, headers=employee_headers).json()
+    names = {m["sender_id"]: m["sender_name"] for m in listed}
+    assert names == {employee.id: "employee8", agent.id: "agent3"}
