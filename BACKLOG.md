@@ -19,10 +19,13 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-13 | Ticket queue page | DONE | GEN-12 |
 | GEN-14 | Ticket detail page + message thread | DONE | GEN-13 |
 | GEN-15 | Dashboard with needs-attention list | DONE | GEN-14 |
-| GEN-16 | Fix timestamp timezone bug (resolved_at vs created_at) | IN PROGRESS | GEN-14 |
+| GEN-16 | Fix timestamp timezone bug (resolved_at vs created_at) | DONE | GEN-14 |
 | GEN-17 | Return display names in ticket/message API responses | DONE | GEN-14 |
 | GEN-18 | New-ticket form | DONE | GEN-13 |
 | GEN-19 | Fix frontend timestamp display across timezones | DONE | GEN-16 |
+| GEN-20 | Linux portability | DONE | GEN-19 |
+| GEN-21 | Nginx + systemd deployment config and guide | DONE | GEN-20 |
+| GEN-22 | Docs cleanup (backlog sync) | DONE | GEN-21 |
 
 ## Ticket format
 Each ticket, when picked up, should have:
