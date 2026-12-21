@@ -1,0 +1,17 @@
+[Unit]
+Description=Gen-M (FastAPI via uvicorn)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=melvin
+WorkingDirectory=/home/melvin/Gen-M
+ExecStart=/home/melvin/Gen-M/.venv/bin/uvicorn gen_m.main:app --app-dir /home/melvin/Gen-M/src --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
