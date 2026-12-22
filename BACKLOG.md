@@ -28,6 +28,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-22 | Docs cleanup (backlog sync) | DONE | GEN-21 |
 | GEN-23 | HTTPS on Nginx (self-signed) | DONE | GEN-21 |
 | GEN-24 | Replace passlib with bcrypt (crypt deprecation) | DONE | GEN-23 |
+| GEN-25 | Replace python-jose with PyJWT (utcnow deprecation) | DONE | GEN-24 |
 
 ## Ticket format
 Each ticket, when picked up, should have:
