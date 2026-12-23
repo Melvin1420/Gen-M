@@ -29,6 +29,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-23 | HTTPS on Nginx (self-signed) | DONE | GEN-21 |
 | GEN-24 | Replace passlib with bcrypt (crypt deprecation) | DONE | GEN-23 |
 | GEN-25 | Replace python-jose with PyJWT (utcnow deprecation) | DONE | GEN-24 |
+| GEN-26 | Login rate limiting (DB-backed, 5 failures / 15 min) | DONE | GEN-25 |
 
 ## Ticket format
 Each ticket, when picked up, should have:

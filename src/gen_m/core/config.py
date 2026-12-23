@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     secret_key: str
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
+    login_max_attempts: int = 5
+    login_window_minutes: int = 15
 
     mysql_host: str = "localhost"
     mysql_port: int = 3306
