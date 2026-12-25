@@ -31,6 +31,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-25 | Replace python-jose with PyJWT (utcnow deprecation) | DONE | GEN-24 |
 | GEN-26 | Login rate limiting (DB-backed, 5 failures / 15 min) | DONE | GEN-25 |
 | GEN-27 | Asset list page (read-only) | DONE | GEN-10 |
+| GEN-28 | New-asset form | DONE | GEN-27 |
 
 ## Ticket format
 Each ticket, when picked up, should have:

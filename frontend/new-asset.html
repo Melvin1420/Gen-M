@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen-M — New Asset</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Gen-M</div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">Dashboard</a>
+        <a href="/queue.html" class="nav-item">Tickets</a>
+        <a href="/assets.html" class="nav-item active">Assets</a>
+        <span class="nav-item disabled" title="Admin only, coming soon">Departments</span>
+        <span class="nav-item disabled" title="Admin only, coming soon">Users</span>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title">New asset</span>
+          
+        </div>
+        <div class="topbar-user">
+          <span id="current-user"></span>
+          <button type="button" id="sign-out-btn">Sign out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <a href="/assets.html" class="back-link">&larr; Back to assets</a>
+        <form id="new-asset-form" class="panel">
+          <label for="asset-tag">Asset tag</label>
+          <input type="text" id="asset-tag" maxlength="50" required />
+          <label for="name">Name</label>
+          <input type="text" id="name" maxlength="150" required />
+          <label for="category">Category</label>
+          <input type="text" id="category" maxlength="100" placeholder="e.g. laptop, monitor, switch" required />
+          <label for="serial">Serial number</label>
+          <input type="text" id="serial" maxlength="150" />
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="in_storage">In storage</option>
+            <option value="in_use">In use</option>
+            <option value="under_repair">Under repair</option>
+            <option value="retired">Retired</option>
+          </select>
+          <label for="warranty">Warranty expiry</label>
+          <input type="date" id="warranty" />
+          <p id="submit-error" class="error-message" hidden></p>
+          <button type="submit" id="submit-btn">Add asset</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/new-asset.js"></script>
+</body>
+</html>
