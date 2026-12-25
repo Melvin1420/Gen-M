@@ -37,6 +37,6 @@
     }
   }
 
-  loadShellUser();
+  loadShellUser().then((user) => { if (user && ["admin", "it_agent"].includes(user.role)) document.getElementById("new-asset-btn").hidden = false; });
   loadAssets();
 })();
