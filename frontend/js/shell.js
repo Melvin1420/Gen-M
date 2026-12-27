@@ -1,4 +1,4 @@
-// Shared helpers for every authenticated page (everything except the login page).
+﻿// Shared helpers for every authenticated page (everything except the login page).
 
 function requireLogin() {
   if (!isLoggedIn()) {
@@ -20,7 +20,7 @@ async function loadShellUser() {
   try {
     const user = await getCurrentUser();
     document.getElementById("current-user").textContent = `${user.email} \u00b7 ${user.role}`;
-    return user;
+    if (user.role === "admin") enableUsersLink(); return user;
   } catch (err) {
     window.location.href = "/index.html";
     return null;
@@ -84,4 +84,16 @@ function makeBadge(value) {
   badge.className = `badge badge-${value}`;
   badge.textContent = value.replace("_", " ");
   return badge;
+}
+
+// The sidebar shows "Users" as disabled text; admins get a real link.
+function enableUsersLink() {
+  for (const item of document.querySelectorAll(".sidebar-nav span.nav-item")) {
+    if (item.textContent !== "Users") continue;
+    const link = document.createElement("a");
+    link.href = "/users.html";
+    link.className = window.location.pathname === "/users.html" ? "nav-item active" : "nav-item";
+    link.textContent = "Users";
+    item.replaceWith(link);
+  }
 }
