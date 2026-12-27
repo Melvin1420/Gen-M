@@ -36,7 +36,9 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-31 | User management page (admin: list and add users) | DONE | GEN-29 |
 | GEN-32 | Departments page (admin: list and add departments) | DONE | GEN-31 |
 | GEN-33 | Server-side validation for users and departments | DONE | GEN-32 |
+| GEN-34 | Show validation errors clearly in forms | DONE | GEN-33 |
 | GEN-33 | Server-side validation for users and departments | DONE | GEN-32 |
+| GEN-34 | Show validation errors clearly in forms | DONE | GEN-33 |
 
 ## Ticket format
 Each ticket, when picked up, should have:

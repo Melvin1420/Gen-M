@@ -42,10 +42,24 @@ async function readError(response, fallback) {
     if (typeof data.detail === "string") {
       return data.detail;
     }
+    // Validation errors (422) arrive as a list, one entry per bad field.
+    if (Array.isArray(data.detail) && data.detail.length > 0) {
+      return data.detail.map(describeFieldError).join(". ");
+    }
   } catch (err) {
     // body wasn't JSON; fall through to the fallback message
   }
   return fallback;
+}
+
+// Turns { loc: ["body", "full_name"], msg: "..." } into "Full name: ...".
+function describeFieldError(error) {
+  const field = String(error.loc[error.loc.length - 1]).replace(/_/g, " ");
+  const label = field.charAt(0).toUpperCase() + field.slice(1);
+  if (field === "email" && error.type === "string_pattern_mismatch") {
+    return `${label}: enter a valid email address`;
+  }
+  return `${label}: ${error.msg.replace(/^Value error, /, "")}`;
 }
 
 // The API returns naive UTC timestamps with no "Z"/offset marker (see GEN-16
