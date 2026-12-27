@@ -33,10 +33,11 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-27 | Asset list page (read-only) | DONE | GEN-10 |
 | GEN-28 | New-asset form | DONE | GEN-27 |
 | GEN-29 | Edit asset | DONE | GEN-28 |
+| GEN-31 | User management page (admin: list and add users) | DONE | GEN-29 |
+| GEN-32 | Departments page (admin: list and add departments) | DONE | GEN-31 |
 
 ## Ticket format
 Each ticket, when picked up, should have:
 - **Description** — what needs to be built
 - **Acceptance criteria** — how we know it's done
 - **Branch** — `feature/GEN-<n>-<short-slug>`
-| GEN-31 | User management page (admin: list and add users) | DONE | GEN-29 |

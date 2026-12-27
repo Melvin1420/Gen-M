@@ -1,4 +1,4 @@
-﻿// Shared helpers for every authenticated page (everything except the login page).
+// Shared helpers for every authenticated page (everything except the login page).
 
 function requireLogin() {
   if (!isLoggedIn()) {
@@ -89,11 +89,12 @@ function makeBadge(value) {
 // The sidebar shows "Users" as disabled text; admins get a real link.
 function enableUsersLink() {
   for (const item of document.querySelectorAll(".sidebar-nav span.nav-item")) {
-    if (item.textContent !== "Users") continue;
+    const href = { Users: "/users.html", Departments: "/departments.html" }[item.textContent];
+    if (!href) continue;
     const link = document.createElement("a");
-    link.href = "/users.html";
-    link.className = window.location.pathname === "/users.html" ? "nav-item active" : "nav-item";
-    link.textContent = "Users";
+    link.href = href;
+    link.className = window.location.pathname === href ? "nav-item active" : "nav-item";
+    link.textContent = item.textContent;
     item.replaceWith(link);
   }
 }
