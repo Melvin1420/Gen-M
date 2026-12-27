@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
         <a href="/dashboard.html" class="nav-item">Dashboard</a>
         <a href="/queue.html" class="nav-item">Tickets</a>
         <a href="/assets.html" class="nav-item">Assets</a>
-        <span class="nav-item disabled" title="Admin only, coming soon">Departments</span>
+        <span class="nav-item disabled" title="Admin only">Departments</span>
         <span class="nav-item disabled" title="Admin only">Users</span>
       </nav>
     </aside>
@@ -30,15 +30,16 @@
       <main class="content">
         <p id="load-error" class="error-message" hidden></p>
         <table id="user-table" class="data-table" hidden>
-          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Active</th></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Active</th><th>Actions</th></tr></thead>
           <tbody id="user-table-body"></tbody>
         </table>
-        <form id="new-user-form" class="panel" hidden>
+        <form id="user-form" class="panel" hidden>
+          <h2 id="form-title">Add user</h2>
           <label for="full-name">Full name</label>
           <input type="text" id="full-name" maxlength="150" required />
           <label for="email">Email</label>
           <input type="email" id="email" maxlength="255" required />
-          <label for="password">Temporary password</label>
+          <label for="password" id="password-label">Temporary password</label>
           <input type="password" id="password" minlength="8" autocomplete="new-password" required />
           <label for="role">Role</label>
           <select id="role">
@@ -51,6 +52,7 @@
           <select id="department"><option value="">None</option></select>
           <p id="submit-error" class="error-message" hidden></p>
           <button type="submit" id="submit-btn">Add user</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
         </form>
       </main>
     </div>
