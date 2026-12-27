@@ -39,3 +39,4 @@ Each ticket, when picked up, should have:
 - **Description** — what needs to be built
 - **Acceptance criteria** — how we know it's done
 - **Branch** — `feature/GEN-<n>-<short-slug>`
+| GEN-31 | User management page (admin: list and add users) | DONE | GEN-29 |

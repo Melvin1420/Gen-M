@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen-M - Users</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Gen-M</div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">Dashboard</a>
+        <a href="/queue.html" class="nav-item">Tickets</a>
+        <a href="/assets.html" class="nav-item">Assets</a>
+        <span class="nav-item disabled" title="Admin only, coming soon">Departments</span>
+        <span class="nav-item disabled" title="Admin only">Users</span>
+      </nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left"><span class="topbar-title">Users</span></div>
+        <div class="topbar-user">
+          <span id="current-user"></span>
+          <button type="button" id="sign-out-btn">Sign out</button>
+        </div>
+      </header>
+      <main class="content">
+        <p id="load-error" class="error-message" hidden></p>
+        <table id="user-table" class="data-table" hidden>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Active</th></tr></thead>
+          <tbody id="user-table-body"></tbody>
+        </table>
+        <form id="new-user-form" class="panel" hidden>
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" maxlength="150" required />
+          <label for="email">Email</label>
+          <input type="email" id="email" maxlength="255" required />
+          <label for="password">Temporary password</label>
+          <input type="password" id="password" minlength="8" autocomplete="new-password" required />
+          <label for="role">Role</label>
+          <select id="role">
+            <option value="employee" selected>Employee</option>
+            <option value="it_agent">IT agent</option>
+            <option value="manager">Manager</option>
+            <option value="admin">Admin</option>
+          </select>
+          <label for="department">Department</label>
+          <select id="department"><option value="">None</option></select>
+          <p id="submit-error" class="error-message" hidden></p>
+          <button type="submit" id="submit-btn">Add user</button>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/users.js"></script>
+</body>
+</html>
