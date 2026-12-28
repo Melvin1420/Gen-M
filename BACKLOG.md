@@ -33,6 +33,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-27 | Asset list page (read-only) | DONE | GEN-10 |
 | GEN-28 | New-asset form | DONE | GEN-27 |
 | GEN-29 | Edit asset | DONE | GEN-28 |
+| GEN-30 | Database backup and restore scripts | DONE | GEN-29 |
 | GEN-31 | User management page (admin: list and add users) | DONE | GEN-29 |
 | GEN-32 | Departments page (admin: list and add departments) | DONE | GEN-31 |
 | GEN-33 | Server-side validation for users and departments | DONE | GEN-32 |
