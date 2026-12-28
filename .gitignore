@@ -26,3 +26,5 @@ desktop.ini
 .venv/
 .ruff_cache/
 .mypy_cache/
+
+backups/
