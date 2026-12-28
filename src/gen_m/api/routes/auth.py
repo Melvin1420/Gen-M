@@ -49,6 +49,12 @@ def login(
         )
 
     clear_failures(db, email_key, ip_address)
+    # Checked after the password, so only the account owner learns it is disabled.
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account is deactivated. Contact your administrator.",
+        )
     access_token = create_access_token(subject=user.id)
     return Token(access_token=access_token)
 
