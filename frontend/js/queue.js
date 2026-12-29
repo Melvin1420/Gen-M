@@ -8,6 +8,29 @@
   const emptyEl = document.getElementById("empty-state");
   const table = document.getElementById("ticket-table");
   const tbody = document.getElementById("ticket-table-body");
+  const filterBar = document.getElementById("filter-bar");
+  const search = document.getElementById("search");
+  const statusFilter = document.getElementById("status-filter");
+  const priorityFilter = document.getElementById("priority-filter");
+  let allTickets = [];
+
+  function applyFilters() {
+    const text = search.value.trim().toLowerCase();
+    const matches = allTickets.filter((ticket) => {
+      const haystack = `#${ticket.id} ${ticket.title} ${ticket.category} ${ticket.requester_name}`;
+      return (
+        haystack.toLowerCase().includes(text) &&
+        (!statusFilter.value || ticket.status === statusFilter.value) &&
+        (!priorityFilter.value || ticket.priority === priorityFilter.value)
+      );
+    });
+    emptyEl.textContent = allTickets.length ? "No tickets match your filters." : "No tickets to show.";
+    renderTickets(matches);
+  }
+
+  search.addEventListener("input", applyFilters);
+  statusFilter.addEventListener("change", applyFilters);
+  priorityFilter.addEventListener("change", applyFilters);
 
   function renderTickets(tickets) {
     if (tickets.length === 0) {
@@ -53,7 +76,9 @@
       if (!response.ok) {
         throw new Error("Could not load tickets.");
       }
-      renderTickets(await response.json());
+      allTickets = await response.json();
+      filterBar.hidden = false;
+      applyFilters();
     } catch (err) {
       errorEl.textContent = err.message || "Could not load tickets.";
       errorEl.hidden = false;

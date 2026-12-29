@@ -33,6 +33,23 @@
       </header>
 
       <main class="content">
+        <div id="filter-bar" class="filter-bar" hidden>
+          <input type="search" id="search" placeholder="Search title, category, requester or #ID" aria-label="Search tickets" />
+          <select id="status-filter" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <select id="priority-filter" aria-label="Priority">
+            <option value="">All priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
         <p id="load-error" class="error-message" hidden></p>
         <p id="empty-state" class="empty-state" hidden>No tickets to show.</p>
 
