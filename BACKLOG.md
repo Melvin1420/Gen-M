@@ -40,6 +40,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-34 | Show validation errors clearly in forms | DONE | GEN-33 |
 | GEN-35 | Edit and deactivate users | DONE | GEN-34 |
 | GEN-36 | Block deactivated users at login | DONE | GEN-35 |
+| GEN-37 | Ticket search and filters | DONE | GEN-36 |
 
 ## Ticket format
 Each ticket, when picked up, should have:
