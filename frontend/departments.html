@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -31,16 +31,18 @@
         <p id="load-error" class="error-message" hidden></p>
         <p id="empty-state" class="empty-state" hidden>No departments yet.</p>
         <table id="department-table" class="data-table" hidden>
-          <thead><tr><th>Name</th><th>Description</th></tr></thead>
+          <thead><tr><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
           <tbody id="department-table-body"></tbody>
         </table>
-        <form id="new-department-form" class="panel" hidden>
+        <form id="department-form" class="panel" hidden>
+          <h2 id="form-title">Add department</h2>
           <label for="name">Name</label>
           <input type="text" id="name" maxlength="100" required />
           <label for="description">Description (optional)</label>
           <input type="text" id="description" maxlength="255" />
           <p id="submit-error" class="error-message" hidden></p>
           <button type="submit" id="submit-btn">Add department</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
         </form>
       </main>
     </div>
