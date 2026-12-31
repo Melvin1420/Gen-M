@@ -41,6 +41,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-35 | Edit and deactivate users | DONE | GEN-34 |
 | GEN-36 | Block deactivated users at login | DONE | GEN-35 |
 | GEN-37 | Ticket search and filters | DONE | GEN-36 |
+| GEN-38 | Edit departments | DONE | GEN-37 |
 
 ## Ticket format
 Each ticket, when picked up, should have:
