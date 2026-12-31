@@ -60,3 +60,8 @@ class UserRead(BaseModel):
     department_id: int | None
     created_at: datetime
     updated_at: datetime
+
+
+class PasswordChange(BaseModel):
+    current_password: str
+    new_password: Password

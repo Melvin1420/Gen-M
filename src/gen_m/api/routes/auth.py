@@ -5,9 +5,10 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 
 from gen_m.api.dependencies import ActiveUser, DatabaseSession
-from gen_m.core.security import create_access_token, verify_password
+from gen_m.core.security import create_access_token, get_password_hash, verify_password
 from gen_m.models.user import User
 from gen_m.schemas.token import Token
+from gen_m.schemas.user import PasswordChange
 from gen_m.services.rate_limit import (
     clear_failures,
     normalize_email,
@@ -68,3 +69,36 @@ def read_current_user(current_user: ActiveUser):
         "role": current_user.role.value,
         "is_active": current_user.is_active,
     }
+
+
+@router.post("/password", status_code=status.HTTP_204_NO_CONTENT)
+def change_password(
+    request: Request,
+    payload: PasswordChange,
+    db: DatabaseSession,
+    current_user: ActiveUser,
+) -> None:
+    # Shares the login limiter, so a stolen session cannot guess the password freely.
+    email_key = normalize_email(current_user.email)
+    ip_address = request.client.host if request.client else "unknown"
+    if seconds_until_unlocked(db, email_key, ip_address):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many failed attempts. Please try again later.",
+        )
+
+    # 400 rather than 401: the session is fine, only the typed password is wrong.
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        record_failure(db, email_key, ip_address)
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect"
+        )
+    if payload.new_password == payload.current_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The new password must be different from the current one",
+        )
+
+    current_user.hashed_password = get_password_hash(payload.new_password)
+    db.commit()
+    clear_failures(db, email_key, ip_address)
