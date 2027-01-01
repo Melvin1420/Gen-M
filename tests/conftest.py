@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 
-os.environ.setdefault("MYSQL_DATABASE", "gen_m_test")
+os.environ["MYSQL_DATABASE"] = "gen_m_test"
 
 import pytest
 from fastapi.testclient import TestClient

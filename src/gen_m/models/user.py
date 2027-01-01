@@ -4,7 +4,7 @@ import enum
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from gen_m.database.base import Base
@@ -35,6 +35,9 @@ class User(Base):
         Enum(UserRole, native_enum=True), nullable=False, default=UserRole.EMPLOYEE
     )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    token_version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default="0"
+    )
 
     department_id: Mapped[int | None] = mapped_column(ForeignKey("departments.id"))
 

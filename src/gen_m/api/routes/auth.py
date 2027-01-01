@@ -56,7 +56,7 @@ def login(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="This account is deactivated. Contact your administrator.",
         )
-    access_token = create_access_token(subject=user.id)
+    access_token = create_access_token(subject=user.id, token_version=user.token_version)
     return Token(access_token=access_token)
 
 
@@ -71,13 +71,13 @@ def read_current_user(current_user: ActiveUser):
     }
 
 
-@router.post("/password", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/password", response_model=Token)
 def change_password(
     request: Request,
     payload: PasswordChange,
     db: DatabaseSession,
     current_user: ActiveUser,
-) -> None:
+) -> Token:
     # Shares the login limiter, so a stolen session cannot guess the password freely.
     email_key = normalize_email(current_user.email)
     ip_address = request.client.host if request.client else "unknown"
@@ -100,5 +100,9 @@ def change_password(
         )
 
     current_user.hashed_password = get_password_hash(payload.new_password)
+    current_user.token_version += 1  # retires every token issued before now
     db.commit()
     clear_failures(db, email_key, ip_address)
+    # This session gets a fresh token so the person who made the change stays signed in.
+    token = create_access_token(subject=current_user.id, token_version=current_user.token_version)
+    return Token(access_token=token)
