@@ -26,7 +26,8 @@ def get_current_user(db: DatabaseSession, token: Annotated[str, Depends(oauth2_s
         raise credentials_exception
 
     user = db.execute(select(User).where(User.id == int(payload["sub"]))).scalar_one_or_none()
-    if user is None:
+    # A password change bumps token_version, which retires older tokens.
+    if user is None or payload.get("ver", 0) != user.token_version:
         raise credentials_exception
     return user
 

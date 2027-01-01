@@ -95,6 +95,7 @@ def update_user(
         password = data.pop("password")
         if password:
             user.hashed_password = get_password_hash(password)
+            user.token_version += 1  # signs the user out everywhere
 
     for field, value in data.items():
         setattr(user, field, value)

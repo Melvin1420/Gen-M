@@ -36,6 +36,7 @@
       if (!response.ok) {
         throw new Error(await readError(response, "Could not change the password."));
       }
+      setToken((await response.json()).access_token);
       form.reset();
       byId("success-message").hidden = false;
     } catch (err) {
