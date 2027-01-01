@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gen-M - My account</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Gen-M</div>
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">Dashboard</a>
+        <a href="/queue.html" class="nav-item">Tickets</a>
+        <a href="/assets.html" class="nav-item">Assets</a>
+        <span class="nav-item disabled" title="Admin only">Departments</span>
+        <span class="nav-item disabled" title="Admin only">Users</span>
+      </nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left"><span class="topbar-title">My account</span></div>
+        <div class="topbar-user">
+          <span id="current-user"></span>
+          <button type="button" id="sign-out-btn">Sign out</button>
+        </div>
+      </header>
+      <main class="content">
+        <form id="password-form" class="panel">
+          <label for="current-password">Current password</label>
+          <input type="password" id="current-password" autocomplete="current-password" required />
+          <label for="new-password">New password (at least 8 characters)</label>
+          <input type="password" id="new-password" minlength="8" autocomplete="new-password" required />
+          <label for="confirm-password">Confirm new password</label>
+          <input type="password" id="confirm-password" autocomplete="new-password" required />
+          <p id="submit-error" class="error-message" hidden></p>
+          <p id="success-message" hidden>Password changed.</p>
+          <button type="submit" id="submit-btn">Change password</button>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>

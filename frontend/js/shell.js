@@ -16,10 +16,20 @@ function initShell() {
   });
 }
 
+// The signed-in email in the top bar opens the change-password page.
+function showAccountLink(user) {
+  const link = document.createElement("a");
+  link.href = "/account.html";
+  link.className = "row-link";
+  link.title = "Change password";
+  link.textContent = `${user.email} \u00b7 ${user.role}`;
+  document.getElementById("current-user").replaceChildren(link);
+}
+
 async function loadShellUser() {
   try {
     const user = await getCurrentUser();
-    document.getElementById("current-user").textContent = `${user.email} \u00b7 ${user.role}`;
+    showAccountLink(user);
     if (user.role === "admin") enableUsersLink(); return user;
   } catch (err) {
     window.location.href = "/index.html";
