@@ -23,6 +23,7 @@
     editStatus: $("edit-status"),
     editPriority: $("edit-priority"),
     assigneeText: $("assignee-text"),
+    assignSelect: $("assign-select"),
     assignBtn: $("assign-btn"),
     saveMessage: $("save-message"),
     saveError: $("save-error"),
@@ -39,6 +40,7 @@
   let currentUser = null;
   let ticket = null;
   let departmentName = null;
+  let agents = [];
   let messages = [];
 
   function isStaff() {
@@ -48,6 +50,20 @@
   // Mirrors the API rule: staff can edit text any time; a requester only while the ticket is open.
   function canEditText() {
     return isStaff() || (ticket.requester_id === currentUser.id && ticket.status === "open");
+  }
+
+  // Fills the dropdown and selects the current assignee, even one no longer in the list.
+  function renderAssignSelect() {
+    const current = ticket.assigned_agent_id;
+    const options = [new Option("Unassigned", "")];
+    for (const agent of agents) {
+      options.push(new Option(agent.full_name, agent.id));
+    }
+    if (current !== null && !agents.some((agent) => agent.id === current)) {
+      options.push(new Option(ticket.assigned_agent_name || `User #${current}`, current));
+    }
+    els.assignSelect.replaceChildren(...options);
+    els.assignSelect.value = current ?? "";
   }
 
   function userLabel(id, name) {
@@ -131,7 +147,12 @@
     els.editStatus.value = ticket.status;
     els.editPriority.value = ticket.priority;
 
-    els.assigneeText.textContent = `Assigned to: ${userLabel(ticket.assigned_agent_id, ticket.assigned_agent_name)}`;
+    const canAssign = ASSIGN_ROLES.includes(currentUser.role);
+    els.assigneeText.textContent = canAssign
+      ? "Assigned to:"
+      : `Assigned to: ${userLabel(ticket.assigned_agent_id, ticket.assigned_agent_name)}`;
+    els.assignSelect.hidden = !canAssign;
+    renderAssignSelect();
     els.assignBtn.hidden = !ASSIGN_ROLES.includes(currentUser.role);
     els.assignBtn.textContent =
       ticket.assigned_agent_id === currentUser.id ? "Unassign" : "Assign to me";
@@ -172,6 +193,12 @@
       }
       ticket = await response.json();
       renderTicket();
+      // An agent can't open a ticket once it belongs to someone else.
+      const assignee = ticket.assigned_agent_id;
+      if (currentUser.role === "it_agent" && assignee !== null && assignee !== currentUser.id) {
+        window.location.href = "/queue.html";
+        return;
+      }
       showSaveMessage(successText);
     } catch (err) {
       showSaveError(err.message || "Could not save changes.");
@@ -209,6 +236,13 @@
       }
       if (els.editPriority.value !== ticket.priority) {
         payload.priority = els.editPriority.value;
+      }
+    }
+
+    if (ASSIGN_ROLES.includes(currentUser.role)) {
+      const chosen = els.assignSelect.value ? Number(els.assignSelect.value) : null;
+      if (chosen !== ticket.assigned_agent_id) {
+        payload.assigned_agent_id = chosen;
       }
     }
 
@@ -297,6 +331,13 @@
         throw new Error("Could not load messages.");
       }
       messages = await messagesResponse.json();
+
+      if (ASSIGN_ROLES.includes(currentUser.role)) {
+        const agentsResponse = await authFetch("/tickets/agents");
+        if (agentsResponse.ok) {
+          agents = await agentsResponse.json();
+        }
+      }
 
       els.view.hidden = false;
       renderTicket();

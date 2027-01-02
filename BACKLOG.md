@@ -43,6 +43,10 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-37 | Ticket search and filters | DONE | GEN-36 |
 | GEN-38 | Edit departments | DONE | GEN-37 |
 | GEN-39 | Change my password | DONE | GEN-38 |
+| GEN-40 | Sign out other sessions on password change | DONE | GEN-39 |
+| GEN-41 | Recruiter-friendly README | DONE | GEN-40 |
+| GEN-42 | Screenshots with demo data | DONE | GEN-41 |
+| GEN-43 | Assign tickets to any agent | DONE | GEN-42 |
 
 ## Ticket format
 Each ticket, when picked up, should have:

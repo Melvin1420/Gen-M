@@ -27,6 +27,13 @@ class TicketUpdate(BaseModel):
     asset_id: int | None = None
 
 
+class AgentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    full_name: str
+
+
 class TicketRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
