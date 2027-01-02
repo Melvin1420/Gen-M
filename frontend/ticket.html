@@ -88,6 +88,10 @@
 
             <form id="message-form">
               <textarea id="message-input" rows="3" placeholder="Write a message..." aria-label="Message"></textarea>
+              <label id="internal-toggle" class="internal-toggle" hidden>
+                <input type="checkbox" id="message-internal" />
+                Internal note (hidden from employees)
+              </label>
               <p id="message-error" class="error-message" hidden></p>
               <button type="submit" id="message-btn">Send</button>
             </form>

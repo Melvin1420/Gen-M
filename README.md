@@ -19,6 +19,7 @@ Built with FastAPI, MySQL and plain HTML, CSS and JavaScript.
 
 - **Tickets:** raise requests, set priority, follow the conversation, and search
   or filter the queue by status and priority.
+- **Internal notes:** staff can add ticket notes that employees never see.
 - **Dashboard:** see the tickets that need attention and how many are urgent.
 - **Assets:** register and update IT equipment and assign it to users.
 - **Administration:** add, edit and deactivate users; manage departments.

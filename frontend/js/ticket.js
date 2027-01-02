@@ -32,6 +32,8 @@
     messagesEmpty: $("messages-empty"),
     messageForm: $("message-form"),
     messageInput: $("message-input"),
+    internalToggle: $("internal-toggle"),
+    messageInternal: $("message-internal"),
     messageError: $("message-error"),
     messageBtn: $("message-btn"),
   };
@@ -165,10 +167,12 @@
     for (const message of messages) {
       const item = document.createElement("li");
       item.className = message.sender_id === currentUser.id ? "message mine" : "message";
+      item.classList.toggle("internal", message.is_internal);
 
       const meta = document.createElement("div");
       meta.className = "message-meta";
-      meta.textContent = `${senderLabel(message)} \u00b7 ${formatDateTime(message.created_at)}`;
+      const note = message.is_internal ? "Internal note \u00b7 " : "";
+      meta.textContent = `${note}${senderLabel(message)} \u00b7 ${formatDateTime(message.created_at)}`;
 
       const body = document.createElement("div");
       body.className = "message-body";
@@ -278,13 +282,14 @@
       const response = await authFetch(`/tickets/${ticketId}/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ message: text, is_internal: els.messageInternal.checked }),
       });
       if (!response.ok) {
         throw new Error(await readError(response, "Could not send message."));
       }
       messages.push(await response.json());
       els.messageInput.value = "";
+      els.messageInternal.checked = false;
       renderMessages();
     } catch (err) {
       els.messageError.textContent = err.message || "Could not send message.";
@@ -339,6 +344,7 @@
         }
       }
 
+      els.internalToggle.hidden = !isStaff();
       els.view.hidden = false;
       renderTicket();
       renderMessages();
