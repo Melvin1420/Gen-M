@@ -12,6 +12,7 @@ from gen_m.models.ticket import Ticket, TicketStatus
 from gen_m.models.ticket_message import TicketMessage
 from gen_m.models.user import User, UserRole
 from gen_m.schemas.ticket import (
+    AgentRead,
     TicketCreate,
     TicketMessageCreate,
     TicketMessageRead,
@@ -23,6 +24,8 @@ router = APIRouter(prefix="/tickets", tags=["tickets"])
 
 STAFF_ROLES = (UserRole.IT_AGENT, UserRole.MANAGER, UserRole.ADMIN)
 TICKET_LOAD_OPTIONS = (joinedload(Ticket.requester), joinedload(Ticket.assigned_agent))
+# Who may assign tickets, and who a ticket may be assigned to.
+AGENT_ROLES = (UserRole.IT_AGENT, UserRole.ADMIN)
 
 
 def _get_ticket_or_404(db: DatabaseSession, ticket_id: int) -> Ticket:
@@ -86,6 +89,15 @@ def list_tickets(db: DatabaseSession, current_user: ActiveUser) -> list[Ticket]:
     return list(db.execute(stmt.order_by(Ticket.created_at.desc())).scalars())
 
 
+# Declared before "/{ticket_id}" so "agents" is not read as a ticket number.
+@router.get("/agents", response_model=list[AgentRead])
+def list_agents(db: DatabaseSession, current_user: ActiveUser) -> list[User]:
+    if current_user.role not in AGENT_ROLES:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions")
+    stmt = select(User).where(User.role.in_(AGENT_ROLES), User.is_active.is_(True))
+    return list(db.execute(stmt.order_by(User.full_name)).scalars())
+
+
 @router.get("/{ticket_id}", response_model=TicketRead)
 def get_ticket(ticket_id: int, db: DatabaseSession, current_user: ActiveUser) -> Ticket:
     ticket = _get_ticket_or_404(db, ticket_id)
@@ -128,8 +140,17 @@ def update_ticket(
                 status_code=status.HTTP_404_NOT_FOUND, detail="Department not found"
             )
 
+    if "assigned_agent_id" in data and current_user.role not in AGENT_ROLES:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions")
+
     if "assigned_agent_id" in data and data["assigned_agent_id"] is not None:
-        if db.get(User, data["assigned_agent_id"]) is None:
+        agent = db.get(User, data["assigned_agent_id"])
+        if agent is not None and (not agent.is_active or agent.role not in AGENT_ROLES):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Tickets can only be assigned to an active IT agent or admin",
+            )
+        if agent is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agent not found")
 
     for field, value in data.items():
