@@ -55,6 +55,7 @@ class TicketRead(BaseModel):
 
 
 class TicketMessageCreate(BaseModel):
+    is_internal: bool = False
     message: str
 
 
@@ -65,5 +66,6 @@ class TicketMessageRead(BaseModel):
     ticket_id: int
     sender_id: int
     sender_name: str
+    is_internal: bool
     message: str
     created_at: datetime

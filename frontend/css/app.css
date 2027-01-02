@@ -420,3 +420,22 @@ select:focus {
 .filter-bar select {
   width: auto;
 }
+
+.message.internal {
+  background: #fff7e0;
+  border: 1px dashed #d9a300;
+}
+
+.internal-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.internal-toggle[hidden] {
+  display: none;
+}
+
+.internal-toggle input {
+  width: auto;
+}

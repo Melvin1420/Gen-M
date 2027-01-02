@@ -47,6 +47,7 @@ Status values: 'TODO' | 'IN PROGRESS' | 'DONE'
 | GEN-41 | Recruiter-friendly README | DONE | GEN-40 |
 | GEN-42 | Screenshots with demo data | DONE | GEN-41 |
 | GEN-43 | Assign tickets to any agent | DONE | GEN-42 |
+| GEN-44 | Internal notes on tickets | DONE | GEN-43 |
 
 ## Ticket format
 Each ticket, when picked up, should have:

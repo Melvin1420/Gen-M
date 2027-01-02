@@ -181,6 +181,8 @@ def list_messages(
         .where(TicketMessage.ticket_id == ticket_id)
         .order_by(TicketMessage.created_at)
     )
+    if current_user.role not in STAFF_ROLES:
+        stmt = stmt.where(TicketMessage.is_internal.is_(False))
     return list(db.execute(stmt).scalars())
 
 
@@ -196,8 +198,14 @@ def create_message(
     if not _can_view(current_user, ticket):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions")
 
+    if payload.is_internal and current_user.role not in STAFF_ROLES:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions")
+
     message = TicketMessage(
-        ticket_id=ticket_id, sender_id=current_user.id, message=payload.message
+        ticket_id=ticket_id,
+        sender_id=current_user.id,
+        message=payload.message,
+        is_internal=payload.is_internal,
     )
     db.add(message)
     db.commit()
